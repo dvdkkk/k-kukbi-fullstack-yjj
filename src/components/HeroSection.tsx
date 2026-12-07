@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { COURSE_SUMMARY } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
+import { fetchScheduleFromSheet } from '../utils/googleSheet';
 import {
   Sparkles,
   MapPin,
@@ -24,6 +25,41 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
+  const [liveDuration, setLiveDuration] = useState<string>(COURSE_SUMMARY.duration);
+
+  useEffect(() => {
+    let isMounted = true;
+    const controller = new AbortController();
+
+    const loadSchedule = async () => {
+      try {
+        const d8Value = await fetchScheduleFromSheet(controller.signal);
+        if (isMounted && d8Value) {
+          setLiveDuration(d8Value);
+        }
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          console.error('Failed to sync schedule from Google Sheet:', err);
+        }
+      }
+    };
+
+    loadSchedule();
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        loadSchedule();
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+
+    return () => {
+      isMounted = false;
+      controller.abort();
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, []);
+
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden w-full max-w-full">
       {/* AI Chip Tech Background Image & Edge Blending */}
@@ -109,7 +145,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   </div>
                   <div>
                     <span className="text-xs font-medium text-gray-400 block">개강일정</span>
-                    <span className="text-sm font-bold text-white">{COURSE_SUMMARY.duration}</span>
+                    <span className="text-sm font-bold text-white whitespace-pre-line">{liveDuration}</span>
                   </div>
                 </div>
 
