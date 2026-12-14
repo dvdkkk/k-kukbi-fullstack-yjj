@@ -39,14 +39,9 @@ export const handlePhoneClick = (
   phoneNumber: string = '1599-3823'
 ) => {
   e.preventDefault();
-  if (!phoneNumber || phoneNumber.trim() === '') {
-    return;
-  }
   if (isMobileDevice()) {
     const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
-    if (cleanNumber) {
-      window.location.href = `tel:${cleanNumber}`;
-    }
+    window.location.href = `tel:${cleanNumber || phoneNumber}`;
   } else {
     openConsultationPage();
   }

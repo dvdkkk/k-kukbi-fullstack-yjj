@@ -17,11 +17,24 @@ import { StipendCalculatorModal } from './components/StipendCalculatorModal';
 
 import { StickyBottomBar } from './components/StickyBottomBar';
 import { CustomCursor } from './components/CustomCursor';
+import { CloudLandingSections } from './components/cloud/CloudLandingSections';
+import { CLOUD_FAQ_ITEMS } from './data/cloudCourseData';
+import { GoodmitLandingSections } from './components/goodmit/GoodmitLandingSections';
+import { GOODMIT_FAQ_ITEMS } from './data/goodmitCourseData';
 import { openConsultationPage } from './utils/navigation';
 
 export default function App() {
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+
+  const isGoodmitPage =
+    typeof window !== 'undefined' &&
+    window.location.pathname.includes('goodmit-cloud.html');
+
+  const isCloudPage =
+    typeof window !== 'undefined' &&
+    window.location.pathname.includes('cloud.html') &&
+    !isGoodmitPage;
 
   const handleOpenApplication = () => {
     setIsApplicationOpen(false);
@@ -39,40 +52,64 @@ export default function App() {
 
       {/* Main Page Sections */}
       <main className="flex-1 w-full max-w-full overflow-x-hidden pb-20 sm:pb-24">
-        {/* SECTION 1: Hero Header & Main Info Card */}
-        <HeroSection
-          onOpenApplication={handleOpenApplication}
-          onOpenCalculator={() => setIsCalculatorOpen(true)}
-        />
+        {isGoodmitPage ? (
+          <>
+            <GoodmitLandingSections onOpenApplication={handleOpenApplication} />
+            <FaqSection
+              onOpenApplication={handleOpenApplication}
+              items={GOODMIT_FAQ_ITEMS}
+              variant="goodmit"
+            />
+            <StudentInterviewsSection />
+          </>
+        ) : isCloudPage ? (
+          <>
+            <CloudLandingSections onOpenApplication={handleOpenApplication} />
+            <FaqSection
+              onOpenApplication={handleOpenApplication}
+              items={CLOUD_FAQ_ITEMS}
+              variant="cloud"
+            />
+            <StudentInterviewsSection />
+          </>
+        ) : (
+          <>
+            {/* SECTION 1: Hero Header & Main Info Card */}
+            <HeroSection
+              onOpenApplication={handleOpenApplication}
+              onOpenCalculator={() => setIsCalculatorOpen(true)}
+            />
 
-        {/* SECTION 2: Key Trust Metrics */}
-        <TrustMetricsSection />
+            {/* SECTION 2: Key Trust Metrics */}
+            <TrustMetricsSection />
 
-        {/* SECTION 3: Market Problem & Insight */}
-        <MarketInsightSection />
+            {/* SECTION 3: Market Problem & Insight */}
+            <MarketInsightSection />
 
-        {/* SECTION 4: Key Points (4 Core Advantages) */}
-        <KeyPointsSection />
+            {/* SECTION 4: Key Points (4 Core Advantages) */}
+            <KeyPointsSection />
 
-        {/* SECTION 5: Target Audience */}
-        <TargetAudienceSection />
+            {/* SECTION 5: Target Audience */}
+            <TargetAudienceSection />
 
-        {/* SECTION 6: Alumni Employment Showcase */}
-        <EmploymentShowcaseSection />
+            {/* SECTION 6: Alumni Employment Showcase */}
+            <EmploymentShowcaseSection />
 
-        {/* SECTION 7: Career Support System */}
-        <CareerSupportSection />
+            {/* SECTION 7: Career Support System */}
+            <CareerSupportSection />
 
-        {/* SECTION 8: Curriculum Roadmap */}
-        <CurriculumSection />
+            {/* SECTION 8: Curriculum Roadmap */}
+            <CurriculumSection />
 
-        {/* SECTION 9: Student Interviews */}
-        <StudentInterviewsSection />
+            {/* SECTION 9: Student Interviews */}
+            <StudentInterviewsSection />
 
-        {/* SECTION 10: FAQ */}
-        <FaqSection
-          onOpenApplication={handleOpenApplication}
-        />
+            {/* SECTION 10: FAQ */}
+            <FaqSection
+              onOpenApplication={handleOpenApplication}
+            />
+          </>
+        )}
 
         {/* SECTION 11: Fast Inquiry / Counseling */}
         <FastInquirySection

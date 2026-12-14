@@ -17,11 +17,11 @@ export const COURSE_SUMMARY: CourseSummary = {
   title: "생성형AI × Java\n풀스택 개발 부트캠프",
   courseTitle: "현업에서 바로 통하는 자바 풀스택 & 생성형AI 서비스개발 실무 프로젝트 완성",
   capacity: "25명",
-  duration: "[7기]11/9, [8기]12/21",
+  duration: "개강1 : 26-12-28[6개월]\n개강2 : 27-03-15[6개월]",
   schedule: "09:00~17:50 (월-금) ㅣ 6개월과정",
   originalPrice: "9,493,000원",
   discountedPrice: "0 ~ 40만원",
-  stipendNote: "국취제 연계시 최대 80만원 지원"
+  stipendNote: "국취제 연계시 최대 30 ~ 80만원 지원"
 };
 
 export const METRIC_CARDS: MetricCard[] = [
@@ -430,3 +430,24 @@ export const COMPANY_INFO: CompanyInfo = {
   phone: "1599-3823",
   copyright: "Copyright © 2020 한국정보교육원 All Rights Reserved."
 };
+
+export const getPageCourseSummary = (): CourseSummary => {
+  if (typeof window === 'undefined') return COURSE_SUMMARY;
+  const path = window.location.pathname;
+  if (path.includes('cloud.html') && !path.includes('goodmit')) {
+    return {
+      ...COURSE_SUMMARY,
+      title: "AI클라우드\n인프라 & 엔지니어",
+      courseTitle: "KT클라우드 및 NHN Cloud와 함께 완성하는 클라우드 인프라 엔지니어 실무 과정",
+    };
+  }
+  if (path.includes('goodmit-cloud.html')) {
+    return {
+      ...COURSE_SUMMARY,
+      title: "AI솔루션엔지니어\n(선도기업 아카데미)",
+      courseTitle: "HIWARE 및 선도 보안솔루션 기반 클라우드 IT 인프라 보안 엔지니어 양성 과정",
+    };
+  }
+  return COURSE_SUMMARY;
+};
+

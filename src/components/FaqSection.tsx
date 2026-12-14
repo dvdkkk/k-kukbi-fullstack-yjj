@@ -1,18 +1,96 @@
 import React, { useState } from 'react';
 import { FAQ_ITEMS } from '../data/bootcampData';
-import { HelpCircle, ChevronDown, ChevronUp, MessageCircleQuestion } from 'lucide-react';
+import { FaqItem } from '../types';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
 
 interface FaqSectionProps {
   onOpenApplication: () => void;
+  items?: FaqItem[];
+  variant?: 'default' | 'cloud' | 'goodmit';
 }
 
-export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenApplication }) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(1); // FAQ 1 open by default
+export const FaqSection: React.FC<FaqSectionProps> = ({
+  items = FAQ_ITEMS,
+  variant = 'default',
+}) => {
+  const [openFaq, setOpenFaq] = useState<number | null>(1);
 
   const toggleFaq = (id: number) => {
     setOpenFaq(openFaq === id ? null : id);
   };
+
+  if (variant === 'cloud' || variant === 'goodmit') {
+    return (
+      <section
+        id="faq"
+        className="bg-[#f1f5f9] text-slate-900 py-16 md:py-24 border-t border-slate-200/70 w-full max-w-full"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            {variant === 'goodmit' ? (
+              <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+                09 · FAQ
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+                09 — FAQ
+              </span>
+            )}
+            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
+              자주 묻는 질문
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {items.map((item) => {
+              const isOpen = openFaq === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl bg-white border transition-all ${
+                    isOpen ? 'border-blue-300 shadow-sm' : 'border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(item.id)}
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-black text-xs flex items-center justify-center shrink-0">
+                        Q
+                      </span>
+                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                        {item.question}
+                      </h3>
+                    </div>
+
+                    <div className="p-1.5 rounded-lg bg-slate-100 text-slate-500 shrink-0">
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-blue-600" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4" />
+                      )}
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 pl-10">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="faq" className="py-16 md:py-24 bg-[#0a0b0d] relative border-t border-[#c5a47e]/15 overflow-hidden w-full max-w-full">
@@ -32,7 +110,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenApplication }) => 
         </ScrollReveal>
 
         <StaggerContainer className="max-w-3xl mx-auto space-y-4" staggerDelay={0.08}>
-          {FAQ_ITEMS.map((item) => {
+          {items.map((item) => {
             const isOpen = openFaq === item.id;
             return (
               <StaggerItem key={item.id} direction="up">
@@ -82,3 +160,4 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenApplication }) => 
     </section>
   );
 };
+

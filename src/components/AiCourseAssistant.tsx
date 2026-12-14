@@ -39,7 +39,7 @@ export const AiCourseAssistant: React.FC<{ onOpenApplication: () => void }> = ({
       } else if (lower.includes('기간') || lower.includes('시간') || lower.includes('일정')) {
         botReply = '교육기간은 6개월과정 이며, 월~금 09:00~17:50 (100% 오프라인)로 진행됩니다.';
       } else if (lower.includes('지원금') || lower.includes('수강료') || lower.includes('비용') || lower.includes('0원')) {
-        botReply = '원 수강료는 9,493,000원에서 국민내일배움카드 지원 시 자부담금 0원~400,000원 수준으로 수강 가능합니다. 또한 국민취업지원제도 연계 시 월 최대 80만원의 훈련장려금을 받으실 수 있습니다!';
+        botReply = '원 수강료는 9,493,000원에서 국민내일배움카드 지원 시 자부담금 0원~400,000원 수준으로 수강 가능합니다. 또한 국민취업지원제도 연계 시 월 최대 30 ~ 80만원의 훈련장려금을 받으실 수 있습니다!';
       } else if (lower.includes('신청') || lower.includes('절차') || lower.includes('상담')) {
         botReply = '선발 절차는 [온라인 교육문의] → [방문 대면상담] → [인터뷰] → [최종 합격 발표] → [고용24 신청] 순으로 진행됩니다. 우측 상단 교육문의 버튼을 통해 지금 바로 접수하실 수 있습니다!';
       } else {
