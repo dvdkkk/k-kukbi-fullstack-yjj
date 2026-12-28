@@ -157,7 +157,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 </p>
 
                 <h1
-                  className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-white mb-5"
+                  className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white mb-5"
                   style={{ textWrap: 'balance' }}
                 >
                   가상화 기반
@@ -167,7 +167,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                   Academy
                 </h1>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-7">
+                <p className="text-base sm:text-lg font-medium text-slate-300 leading-relaxed max-w-2xl mb-7">
                   굿모닝아이텍(주)가 과정을 설계하고 수료생을 채용전형으로 연계하며, BHA 인증기관
                   한국정보교육원이 함께 운영하는 6개월 과정입니다. 연 2회, 기수당 20명만 선발합니다.
                 </p>
@@ -175,7 +175,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <div className="flex flex-wrap items-center gap-3 mb-8">
                   <button
                     onClick={onOpenApplication}
-                    className="px-7 py-3.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm transition-colors shadow-lg shadow-blue-600/25 flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                    className="px-7 py-3.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-base transition-colors shadow-lg shadow-blue-600/25 flex items-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     <span>수강 상담 신청</span>
                     <ArrowRight className="w-4 h-4" />
@@ -194,7 +194,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <div className="bg-[#111a2c] border border-white/10 rounded-xl p-4 flex items-start gap-3">
                   <Clock className="w-4 h-4 text-[#38bdf8] mt-0.5 shrink-0" />
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400">훈련기간</span>
+                    <span className="block text-xs font-semibold text-slate-400">훈련기간</span>
                     <span className="text-sm font-bold text-white">6개월 · 965시간</span>
                   </div>
                 </div>
@@ -203,17 +203,17 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                     💰
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    <span className="block text-xs font-semibold text-slate-400 mb-1">
                       수강료 (원수강료 → 자비부담금)
                     </span>
                     <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                      <span className="text-xs sm:text-[13px] text-slate-400 line-through whitespace-nowrap">
+                      <span className="text-sm text-slate-400 line-through whitespace-nowrap">
                         17,514,750원
                       </span>
-                      <span className="text-lg sm:text-[20px] font-black text-[#22d3ee] leading-none whitespace-nowrap">
+                      <span className="text-xl sm:text-2xl font-black text-[#22d3ee] leading-none whitespace-nowrap">
                         0 ~ 50만원
                       </span>
-                      <span className="text-[11px] font-bold text-[#38bdf8] bg-[#10293d] border border-[#22d3ee]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+                      <span className="text-xs font-bold text-[#38bdf8] bg-[#10293d] border border-[#22d3ee]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
                         95% 이상 국비지원
                       </span>
                     </div>
@@ -222,14 +222,14 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <div className="bg-[#111a2c] border border-white/10 rounded-xl p-4 flex items-start gap-3">
                   <Monitor className="w-4 h-4 text-[#38bdf8] mt-0.5 shrink-0" />
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400">훈련방식</span>
+                    <span className="block text-xs font-semibold text-slate-400">훈련방식</span>
                     <span className="text-sm font-bold text-white">100% 집체 · 09:00~18:00</span>
                   </div>
                 </div>
                 <div className="bg-[#111a2c] border border-[#38bdf8]/30 rounded-xl p-4 flex items-start gap-3">
                   <Calendar className="w-4 h-4 text-[#38bdf8] mt-0.5 shrink-0" />
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400">개강일정</span>
+                    <span className="block text-xs font-semibold text-slate-400">개강일정</span>
                     <span className="text-sm font-bold text-sky-200 whitespace-pre-line">
                       {liveSchedule || '일정 확인 중...'}
                     </span>
@@ -310,7 +310,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                           <span>{row.label}</span>
                         </span>
                         <span
-                          className={`text-sm sm:text-base font-black tabular-nums ${
+                          className={`text-sm sm:text-base font-extrabold tabular-nums ${
                             row.style === 'solid-primary'
                               ? 'text-[#60a5fa]'
                               : row.style === 'dashed-accent'
@@ -328,7 +328,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.4, delay: 0.78 }}
-                    className="text-[11px] text-slate-400 leading-relaxed"
+                    className="text-xs text-slate-400 leading-relaxed"
                   >
                     점선은 유관기업 채용 규모에 따라 일반기업 취업지원으로 배정되는 자리입니다.
                   </motion.p>
@@ -338,7 +338,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
               <div className="pt-5 border-t border-white/10">
                 <div className="flex items-baseline justify-between mb-1">
                   <span className="text-xs font-semibold text-slate-400">취업 목표</span>
-                  <span className="text-base font-black text-white">20명 전원</span>
+                  <span className="text-base font-extrabold text-white">20명 전원</span>
                 </div>
                 <p className="text-xs text-slate-400">
                   상반기 1기 · 하반기 2기 각 20명 선발 · 수료 후 취업까지 전원 지원
@@ -358,7 +358,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                     : 'bg-[#111a2c] border border-white/10 text-white'
                 }`}
               >
-                <div className="text-2xl sm:text-4xl font-black tracking-tight tabular-nums leading-none mb-2">
+                <div className="text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums leading-none mb-2">
                   {kpi.value}
                 </div>
                 <p
@@ -380,18 +380,18 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       <section id="overview" className="bg-[#f8fafc] text-slate-900 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               01 · WHY THIS ACADEMY
             </span>
             <h2
-              className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight mb-4"
+              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug mb-4"
               style={{ textWrap: 'balance' }}
             >
               교육만 하는 과정이 아니라
               <br />
               채용을 위해 운영하는 과정
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               수백 명 단위로 모집하는 일반 양성과정과 달리, 선도기업의 채용 규모에 맞춰 정원을
               설정했습니다.
             </p>
@@ -440,7 +440,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0b1220] text-white font-black text-sm mb-4">
                     {pillar.code}
                   </span>
-                  <h3 className="text-lg font-extrabold text-slate-900 leading-snug mb-3">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3">
                     {pillar.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
@@ -474,13 +474,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               02 · EMPLOYMENT PIPELINE
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               수료 이후 채용연계 구조
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               기수 20명 전원의 취업을 목표로 합니다. 수료생 전원을 굿모닝아이텍(주) 채용 검토
               인력풀에 등록하고, 그 외 수료생은 유관기업과 일반기업 취업까지 지원합니다.
             </p>
@@ -494,10 +494,10 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 className="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#2563eb] text-white text-xs font-black tabular-nums mb-3">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#2563eb] text-white text-xs font-bold tabular-nums mb-3">
                     {step.num}
                   </span>
-                  <h3 className="text-base font-extrabold text-slate-900 mb-2">{step.title}</h3>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">{step.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {step.description}
                   </p>
@@ -512,7 +512,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
               <span className="block text-xs font-semibold text-sky-300 mb-2">
                 굿모닝아이텍(주) 채용 목표
               </span>
-              <div className="text-3xl font-black tabular-nums mb-2">20명 / 연간</div>
+              <div className="text-3xl font-extrabold tabular-nums mb-2">20명 / 연간</div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 상반기 10명 · 하반기 10명 (연간 훈련인원 40명의 50%)
               </p>
@@ -522,7 +522,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
               <span className="block text-xs font-bold text-[#2563eb] mb-2">
                 유관기업 추가 채용수요
               </span>
-              <div className="text-3xl font-black text-slate-900 tabular-nums mb-2">5~9명</div>
+              <div className="text-3xl font-extrabold text-slate-900 tabular-nums mb-2">5~9명</div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 가상화 인프라 분야 유관기업 채용연계. 그 외 수료생은 일반기업 취업지원
               </p>
@@ -550,7 +550,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
           {/* Interactive Job Roles -> Connected Courses */}
           <div className="bg-[#f8fafc] border border-slate-200 rounded-2xl p-6 sm:p-8">
             <div className="mb-6">
-              <h3 className="text-xl font-black text-slate-900 mb-1.5">진출 가능 직무</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-1.5">진출 가능 직무</h3>
               <p className="text-xs sm:text-sm text-slate-600">
                 직무를 선택하면 해당 직무와 연결된 교과목이 표시됩니다.
               </p>
@@ -580,7 +580,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
             {/* Selected Role Summary */}
             <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h4 className="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+                <h4 className="text-base sm:text-lg sm:text-xl font-bold text-slate-900 mb-1">
                   {selectedRole.title}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -613,7 +613,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                         {subj.totalHours}H
                       </span>
                       {isLinked && (
-                        <span className="text-[11px] font-bold text-[#2563eb]">연계 교과</span>
+                        <span className="text-xs font-bold text-[#2563eb]">연계 교과</span>
                       )}
                     </div>
                   </div>
@@ -633,13 +633,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-8">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               03 · CURRICULUM
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               965시간 커리큘럼
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               네트워크·서버 기초에서 시작해 vSphere·vSAN 핵심 운영, 컨테이너·AWS 확장, 백업·DR 순으로
               쌓아 올리는 Bottom-up 구성입니다.
             </p>
@@ -715,7 +715,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                   <span className="text-xs font-bold text-[#2563eb] tabular-nums">
                     {activeMonth.month} · {activeMonth.hours}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">
                     {activeMonth.title}
                   </h3>
                 </div>
@@ -728,7 +728,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                     className="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-between gap-3"
                   >
                     <span className="text-xs sm:text-sm font-bold text-slate-800">{mod.name}</span>
-                    <span className="text-xs sm:text-sm font-black text-[#2563eb] tabular-nums shrink-0">
+                    <span className="text-xs sm:text-sm font-bold text-[#2563eb] tabular-nums shrink-0">
                       {mod.hours}
                     </span>
                   </div>
@@ -740,7 +740,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
           {/* 8 Subject Details with Proportional Theory / Practice Bars */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h3 className="text-lg font-extrabold text-slate-900">교과목 상세</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900">교과목 상세</h3>
               <div className="flex items-center gap-4 text-xs text-slate-600">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-xs bg-slate-300" />
@@ -784,7 +784,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                         >
                           {subj.category}
                         </span>
-                        <span className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                        <span className="text-sm sm:text-base sm:text-lg font-bold text-slate-900 truncate">
                           {subj.title}
                         </span>
                       </div>
@@ -806,7 +806,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                           </div>
                         </div>
 
-                        <span className="text-sm font-black text-slate-900 tabular-nums w-12 text-right shrink-0">
+                        <span className="text-sm font-bold text-slate-900 tabular-nums w-12 text-right shrink-0">
                           {subj.totalHours}H
                         </span>
                         {isExpanded ? (
@@ -849,13 +849,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       <section id="projects" className="bg-[#0b1220] text-white py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-8">
-            <span className="block text-xs font-bold text-[#38bdf8] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#38bdf8] mb-3">
               04 · CAPSTONE PROJECTS
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
               실제 구축 사례를 축소한 320시간 프로젝트
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-300 leading-relaxed">
               1차는 공통 기반 통합 실습, 2차는 4개 팀이 서로 다른 운영 시나리오를 수행합니다.
               결과물과 함께 문제정의·해결과정·기술문서를 평가합니다.
             </p>
@@ -897,7 +897,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <span className="block text-xs font-bold text-[#38bdf8] mb-2">
                   {activeProject.title}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   {activeProject.subtitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
@@ -2618,7 +2618,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 )}
 
                 <div className="bg-[#0d1526] border border-white/10 rounded-xl p-5">
-                  <span className="block text-[11px] font-bold text-[#38bdf8] mb-1.5">
+                  <span className="block text-xs font-bold text-[#38bdf8] mb-1.5">
                     선도기업 수행 사례
                   </span>
                   <h4 className="text-sm sm:text-base font-extrabold text-white mb-2">
@@ -2627,7 +2627,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
                     {activeProject.caseDescription}
                   </p>
-                  <div className="text-[11px] font-semibold text-slate-400">
+                  <div className="text-xs font-semibold text-slate-400">
                     {activeProject.tags.join(' · ')}
                   </div>
                 </div>
@@ -2667,18 +2667,18 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       <section id="partnership" className="bg-[#f8fafc] text-slate-900 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               05 · JOINT OPERATION &amp; LAB
             </span>
             <h2
-              className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight mb-3"
+              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug mb-3"
               style={{ textWrap: 'balance' }}
             >
               굿모닝아이텍(주)와 한국정보교육원이
               <br />
               함께 가르칩니다
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               기업은 현장 기술과 채용을, 훈련기관은 강의·실습 인프라와 훈련생 관리를 맡아 한 과정을
               공동으로 운영합니다.
             </p>
@@ -2688,7 +2688,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
               <span className="text-xs font-bold text-[#2563eb] block mb-1">선도기업</span>
-              <h3 className="text-xl font-black text-slate-900 mb-4">굿모닝아이텍(주)</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-4">굿모닝아이텍(주)</h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 {[
                   '현업 직무분석 기반 과정 설계',
@@ -2706,7 +2706,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
 
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
               <span className="text-xs font-bold text-slate-500 block mb-1">파트너기관</span>
-              <h3 className="text-xl font-black text-slate-900 mb-4">한국정보교육원</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-4">한국정보교육원</h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 {[
                   '클라우드·인프라 전문 주강사 투입',
@@ -2728,7 +2728,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
 
           {/* Instructors & Mentors */}
           <div className="mb-12">
-            <h3 className="text-lg font-extrabold text-slate-900 mb-4">교강사·멘토</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">교강사·멘토</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {GOODMIT_INSTRUCTORS.map((inst) => (
                 <div key={inst.role} className="bg-white border border-slate-200 rounded-xl p-5">
@@ -2744,7 +2744,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
             <div className="max-w-2xl mb-6">
               <span className="block text-xs font-bold text-[#2563eb] mb-1.5">실장비 기반 훈련</span>
-              <h3 className="text-xl font-black text-slate-900 mb-2">
+              <h3 className="text-xl font-bold text-slate-900 mb-2">
                 시뮬레이터가 아닌 실제 서버·네트워크 장비로 실습합니다
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
@@ -2790,13 +2790,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               06 · ADMISSION
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               지원 자격과 선발 절차
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               학습의지와 성장 가능성을 가장 중요하게 봅니다. 기준이 애매하다면 상담으로 지원 가능
               여부를 먼저 확인하세요.
             </p>
@@ -2806,7 +2806,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
             {/* Eligibility Rules */}
             <div className="lg:col-span-6 bg-[#f8fafc] border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
               <div>
-                <h3 className="text-base font-extrabold text-slate-900 mb-3">지원 대상</h3>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3">지원 대상</h3>
                 <p className="text-sm font-bold text-slate-900 mb-2">
                   전문학사·학사 졸업(예정)자 이상
                 </p>
@@ -2845,7 +2845,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
               <div>
                 <div className="flex items-baseline justify-between gap-2 mb-5">
                   <h3 className="text-base font-extrabold text-white">간단 적합도 확인</h3>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     참고용입니다. 선발 결과와는 관계없습니다.
                   </span>
                 </div>
@@ -3000,14 +3000,14 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
 
           {/* Selection Steps */}
           <div>
-            <h3 className="text-lg font-extrabold text-slate-900 mb-4">선발 절차</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">선발 절차</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {GOODMIT_SELECTION_STEPS.map((step) => (
                 <div key={step.num} className="bg-[#f8fafc] border border-slate-200 rounded-xl p-5">
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#0b1220] text-white text-xs font-black tabular-nums mb-3">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#0b1220] text-white text-xs font-bold tabular-nums mb-3">
                     {step.num}
                   </span>
-                  <h4 className="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">
+                  <h4 className="text-sm sm:text-base sm:text-lg font-bold text-slate-900 mb-1.5">
                     {step.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -3029,13 +3029,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               07 · 2027 SCHEDULE
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               2027년 운영 일정 예정
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               상반기 1기, 하반기 2기로 연 2회 운영할 예정입니다. 아래 일정은 예정이며, 확정 일정은
               모집공고로 안내합니다.
             </p>
@@ -3061,7 +3061,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
               </div>
 
               {/* Month Headers */}
-              <div className="grid grid-cols-[repeat(15,minmax(0,1fr))] gap-1 text-center text-[11px] font-bold text-slate-500 pb-2 border-b border-slate-200 tabular-nums">
+              <div className="grid grid-cols-[repeat(15,minmax(0,1fr))] gap-1 text-center text-xs font-bold text-slate-500 pb-2 border-b border-slate-200 tabular-nums">
                 {GOODMIT_TIMELINE_MONTHS.map((m, idx) => (
                   <div key={`${m}-${idx}`}>{m}</div>
                 ))}
@@ -3077,7 +3077,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                         style={{
                           gridColumn: `${track.recruitCols[0]} / span ${track.recruitCols[1]}`,
                         }}
-                        className="h-7 rounded-md bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold flex items-center justify-center truncate px-2"
+                        className="h-7 rounded-md bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-center truncate px-2"
                       >
                         {track.label} 모집·선발
                       </div>
@@ -3085,7 +3085,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                         style={{
                           gridColumn: `${track.eduCols[0]} / span ${track.eduCols[1]}`,
                         }}
-                        className="h-7 rounded-md bg-[#2563eb] text-white text-[11px] font-bold flex items-center justify-center truncate px-2"
+                        className="h-7 rounded-md bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center truncate px-2"
                       >
                         {track.label} 교육
                       </div>
@@ -3093,7 +3093,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                         style={{
                           gridColumn: `${track.careerCols[0]} / span ${track.careerCols[1]}`,
                         }}
-                        className="h-7 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-bold flex items-center justify-center truncate px-2"
+                        className="h-7 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center justify-center truncate px-2"
                       >
                         {track.label} 취업지원
                       </div>
@@ -3109,10 +3109,10 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
             {GOODMIT_TIMELINE_TRACKS.map((track) => (
               <div key={track.label} className="bg-white border border-slate-200 rounded-2xl p-6">
                 <div className="flex items-baseline justify-between gap-2 mb-2">
-                  <span className="text-sm font-black text-[#2563eb]">{track.label}</span>
+                  <span className="text-sm font-bold text-[#2563eb]">{track.label}</span>
                   <span className="text-xs font-bold text-slate-500">{track.capacity}</span>
                 </div>
-                <div className="text-xl font-black text-slate-900 tabular-nums mb-1">
+                <div className="text-xl font-bold text-slate-900 tabular-nums mb-1">
                   {track.period}
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600">{track.recruit}</p>
@@ -3131,13 +3131,13 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
               08 · LEADING ENTERPRISE
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               선도기업 굿모닝아이텍(주)
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               멀티 클라우드·가상화·정보보안·빅데이터·AI 분야 IT 인프라 전문기업. 공공·금융·제조·유통·서비스
               고객사에 토털 솔루션을 제공합니다.
             </p>
@@ -3147,7 +3147,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
             {GOODMIT_COMPANY_STATS.map((stat) => (
               <div key={stat.label} className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                <div className="text-2xl font-black text-slate-900 tabular-nums mb-1">
+                <div className="text-2xl font-extrabold text-slate-900 tabular-nums mb-1">
                   {stat.value}
                 </div>
                 <span className="text-xs font-medium text-slate-500">{stat.label}</span>
@@ -3165,7 +3165,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <Building2 className="w-4 h-4" />
                 <span>선도기업</span>
               </div>
-              <h3 className="text-lg font-extrabold text-slate-900 mb-1.5">굿모닝아이텍(주)</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1.5">굿모닝아이텍(주)</h3>
               <p className="text-xs sm:text-sm text-slate-600">
                 과정 설계·운영·평가 총괄, 모집·선발, 채용연계
               </p>
@@ -3176,7 +3176,7 @@ export const GoodmitLandingSections: React.FC<GoodmitLandingSectionsProps> = ({
                 <Building2 className="w-4 h-4" />
                 <span>운영지원기관</span>
               </div>
-              <h3 className="text-lg font-extrabold text-slate-900 mb-1.5">대한상공회의소</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1.5">대한상공회의소</h3>
               <p className="text-xs sm:text-sm text-slate-600">
                 모집 홍보, HRD-Net 행정, 취업특강·취업플랫폼 지원
               </p>

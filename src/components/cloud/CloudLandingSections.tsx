@@ -122,7 +122,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full font-sans">
       {/* =========================================================
           HERO SECTION
       ========================================================= */}
@@ -144,7 +144,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 <span>2026 K-디지털 트레이닝 · 디지털 신기술 · 신기술과정</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.18] mb-5 text-white">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-5 text-white">
                 <span className="text-[#22d3ee]">클라우드</span>를 운영하고
                 <br />
                 <span className="text-[#22d3ee]">AI 서비스</span>까지
@@ -158,7 +158,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 하이브리드 클라우드 기반 AI 서비스 플랫폼운영 엔지니어 양성과정
               </p>
 
-              <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-slate-300/90 font-medium leading-relaxed max-w-xl">
                 프라이빗 클라우드와 퍼블릭 클라우드(AWS)를 연결한 운영환경에서 서비스 구축, 컨테이너
                 배포, 운영상태 확인, 장애 대응, 운영문서 작성까지 기업 신입 운영 엔지니어의 실제
                 업무 흐름을 1,000시간 동안 훈련합니다.
@@ -173,7 +173,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   {/* Private Cloud */}
                   <div className="sm:col-span-5 bg-[#0d1525] border border-white/10 rounded-xl p-4">
                     <div className="mb-3">
-                      <span className="block text-[11px] font-bold tracking-wider text-slate-400">
+                      <span className="block text-xs font-bold tracking-wider text-slate-400">
                         PRIVATE CLOUD
                       </span>
                       <span className="text-xs font-semibold text-slate-300">
@@ -196,7 +196,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   {/* VPN Connector */}
                   <div className="sm:col-span-1 flex sm:flex-col items-center justify-center py-1">
                     <div className="hidden sm:block w-full border-t border-dashed border-slate-500/70" />
-                    <span className="text-[10px] font-bold text-slate-400 px-1.5 py-0.5 bg-[#111a2c] rounded">
+                    <span className="text-xs font-bold text-slate-400 px-1.5 py-0.5 bg-[#111a2c] rounded">
                       VPN
                     </span>
                     <div className="hidden sm:block w-full border-t border-dashed border-slate-500/70" />
@@ -205,7 +205,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   {/* Public Cloud */}
                   <div className="sm:col-span-5 bg-[#0d1525] border border-white/10 rounded-xl p-4">
                     <div className="mb-3">
-                      <span className="block text-[11px] font-bold tracking-wider text-slate-400">
+                      <span className="block text-xs font-bold tracking-wider text-slate-400">
                         PUBLIC CLOUD
                       </span>
                       <span className="text-xs font-semibold text-slate-300">AWS · EKS</span>
@@ -232,7 +232,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
                 {/* Observability Bar */}
                 <div className="bg-[#0d1525] border border-white/10 rounded-xl p-4">
-                  <span className="block text-[11px] font-bold tracking-wider text-slate-400 mb-1">
+                  <span className="block text-xs font-bold tracking-wider text-slate-400 mb-1">
                     OBSERVABILITY
                   </span>
                   <p className="text-xs sm:text-sm font-semibold text-slate-200">
@@ -240,7 +240,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   </p>
                 </div>
 
-                <p className="mt-4 text-center text-[11px] text-slate-400">
+                <p className="mt-4 text-center text-xs text-slate-400">
                   2차 프로젝트 구성 예 — 하이브리드 클라우드 기반 AI 서비스 호스팅 및 통합 관제
                 </p>
               </div>
@@ -294,7 +294,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                     <div>
                       <span className="text-xs font-medium text-slate-400 block">모집인원</span>
                       <span className="text-sm font-bold text-white">{COURSE_SUMMARY.capacity}</span>
-                      <span className="ml-2 text-[11px] font-semibold text-[#22d3ee] bg-[#22d3ee]/10 px-1.5 py-0.5 rounded">
+                      <span className="ml-2 text-xs font-semibold text-[#22d3ee] bg-[#22d3ee]/10 px-1.5 py-0.5 rounded">
                         선착순 마감예정
                       </span>
                     </div>
@@ -355,7 +355,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
                 <button
                   onClick={onOpenApplication}
-                  className="w-full sm:w-auto flex-1 py-4 px-8 rounded-xl bg-[#eb2a78] hover:bg-[#d61e68] text-white font-black text-base tracking-wide shadow-xl shadow-[#eb2a78]/25 hover:shadow-[#eb2a78]/40 transition-all flex items-center justify-center gap-2 group active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto flex-1 py-4 px-8 rounded-xl bg-[#eb2a78] hover:bg-[#d61e68] text-white font-extrabold text-base tracking-wide shadow-xl shadow-[#eb2a78]/25 hover:shadow-[#eb2a78]/40 transition-all flex items-center justify-center gap-2 group active:scale-95 cursor-pointer"
                 >
                   <span>교육문의하기</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -401,13 +401,13 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               </div>
 
               <div className="p-4 rounded-xl bg-[#0c1424] border border-[#22d3ee]/25 text-center">
-                <span className="text-[11px] text-slate-400 block mb-1">문의 전화</span>
+                <span className="text-xs text-slate-400 block mb-1">문의 전화</span>
                 <a
                   href={CONSULTATION_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => handlePhoneClick(e, '1599-3823')}
-                  className="text-xl font-black text-[#22d3ee] hover:text-[#38bdf8] hover:underline cursor-pointer block transition-colors"
+                  className="text-xl font-extrabold text-[#22d3ee] hover:text-[#38bdf8] hover:underline cursor-pointer block transition-colors"
                   title="문의 전화 1599-3823 (PC: 상담신청 / 모바일: 전화연결)"
                 >
                   1599-3823
@@ -428,10 +428,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               01 — Overview
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight mb-4">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug mb-4">
               신입 운영 엔지니어의 입사 초기 업무를 기준으로 설계했습니다
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               참여기업 직무수요조사(20개 기업 응답)와 IT 인프라 분야 재직 수료생 13명의 초기
               업무자료를 분석한 결과, 기업은 신입에게 단독 설계보다{' '}
               <strong className="text-slate-900 font-bold">
@@ -529,10 +529,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               02 — Curriculum
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug mb-3">
               기초 운영 → 플랫폼 → 클라우드·AI 운영 → 프로젝트 고도화
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               정규교과 664시간, 프로젝트 320시간, 재량교과 16시간. 앞 단계에서 만든 환경이 다음
               단계의 실습 대상이 되도록 순서를 짰습니다.
             </p>
@@ -583,10 +583,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   <span className="inline-block px-3 py-1 rounded-full bg-[#e8f1ff] text-[#0066ff] text-[11px] font-extrabold tracking-wide mb-3.5">
                     {step.stepLabel}
                   </span>
-                  <h3 className="text-[17px] font-extrabold text-[#111827] leading-snug mb-1.5">
+                  <h3 className="text-lg font-bold text-[#111827] leading-snug mb-1.5">
                     {step.title}
                   </h3>
-                  <span className="block text-[13px] text-[#6b7280] font-medium">
+                  <span className="block text-xs text-[#6b7280] font-medium">
                     {step.subtitle}
                   </span>
                 </div>
@@ -606,7 +606,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                         >
                           <div className="flex items-start justify-between gap-3">
                             <span
-                              className={`text-[13.5px] leading-[1.45] group-hover:underline ${
+                              className={`text-sm leading-snug group-hover:underline ${
                                 subject.isProject
                                   ? 'text-[#f0136b] font-bold'
                                   : 'text-[#1f2937] font-semibold'
@@ -614,7 +614,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                             >
                               {subject.name}
                             </span>
-                            <span className="shrink-0 text-[13.5px] font-extrabold tabular-nums text-[#111827]">
+                            <span className="shrink-0 text-sm font-bold tabular-nums text-[#111827]">
                               {subject.hours}
                             </span>
                           </div>
@@ -665,10 +665,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]" />
               03 — Project
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
               핵심 프로젝트 2개와 고도화 구간
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-300 leading-relaxed">
               기존에 3개 내외로 나눠 하던 프로젝트를 핵심 프로젝트 2개로 압축했습니다. 결과물을 만든
               뒤 고치고 문서화하는 시간이 부족했다는 운영 결과를 반영한 것입니다.
             </p>
@@ -682,7 +682,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 <span className="inline-block text-xs font-bold text-[#22d3ee] tracking-wider mb-2">
                   PROJECT 01 · 120H
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   Private Cloud Platform 구축
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
@@ -739,7 +739,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 <span className="inline-block text-xs font-bold text-[#eb2a78] tracking-wider mb-2">
                   PROJECT 02 · 200H
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   하이브리드 클라우드 기반 AI 서비스 호스팅 및 통합 관제 아키텍처 구축
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
@@ -832,10 +832,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               04 — After Training
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               수료 후 수행 업무와 취업 직무
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               &ldquo;무엇을 배웠는가&rdquo;보다 &ldquo;입사 첫 달에 무엇을 할 수 있는가&rdquo;를
               기준으로 정리했습니다. 훈련목표 수준은 NCS 5수준입니다.
             </p>
@@ -848,7 +848,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <div className="space-y-4">
                 {PERFORMABLE_TASKS.map((task) => (
                   <div key={task.num} className="flex items-start gap-3.5">
-                    <span className="text-xs font-black text-blue-600 tabular-nums mt-0.5 shrink-0">
+                    <span className="text-xs font-bold text-blue-600 tabular-nums mt-0.5 shrink-0">
                       {task.num}
                     </span>
                     <div>
@@ -896,7 +896,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs"
                 >
                   <span
-                    className={`block text-[11px] font-bold mb-1.5 ${
+                    className={`block text-xs font-bold mb-1.5 ${
                       job.isMain ? 'text-blue-600' : 'text-slate-400'
                     }`}
                   >
@@ -953,10 +953,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               05 — Outcomes
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               고용24 공식 자료로 확인한 취업률
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               고용노동부 고용24에 공시된 한국정보교육원의 취업률입니다. 분홍 막대가 우리 기관, 회색
               막대가 비교 기준입니다.
             </p>
@@ -1012,10 +1012,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               06 — Partners &amp; Infra
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               참여기업 협력과 실습 환경
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               참여기업은 채용약정에 그치지 않고 과업자료, 실습자원, 기술자문, 멘토링을 과정에
               제공합니다.
             </p>
@@ -1028,7 +1028,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 key={stat.label}
                 className="bg-slate-50 border border-slate-200 rounded-xl p-5"
               >
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums mb-1">
+                <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums mb-1">
                   {stat.value}
                 </div>
                 <span className="text-xs font-medium text-slate-500">{stat.label}</span>
@@ -1043,7 +1043,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                 key={company.name}
                 className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs"
               >
-                <h3 className="text-base font-extrabold text-slate-900 mb-2">{company.name}</h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{company.name}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {company.description}
                 </p>
@@ -1053,14 +1053,14 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
           {/* Practice Environment */}
           <div>
-            <h3 className="text-lg font-extrabold text-slate-900 mb-4">실습 환경</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">실습 환경</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {INFRA_FACILITIES.map((facility) => (
                 <div
                   key={facility.title}
                   className="bg-slate-50 border border-slate-200 rounded-xl p-6"
                 >
-                  <span className="block text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1.5">
+                  <span className="block text-xs font-bold text-blue-600 uppercase tracking-wider mb-1.5">
                     {facility.tag}
                   </span>
                   <h4 className="text-base font-bold text-slate-900 mb-2">{facility.title}</h4>
@@ -1084,10 +1084,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               07 — Glossary
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               과정 주요 용어 설명
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               과정 안내와 커리큘럼에 나오는 용어를 비전공자 기준으로 풀었습니다. 각 용어 아래에 어느
               교과에서 배우는지 표시했습니다.
             </p>
@@ -1143,10 +1143,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                   >
                     <div>
                       <div className="flex items-baseline justify-between gap-2 mb-2">
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                        <h3 className="text-sm sm:text-lg font-bold text-slate-900">
                           {item.term}
                         </h3>
-                        <span className="text-[11px] font-semibold text-blue-600 shrink-0">
+                        <span className="text-xs font-semibold text-blue-600 shrink-0">
                           {item.subTerm}
                         </span>
                       </div>
@@ -1154,7 +1154,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
                         {item.description}
                       </p>
                     </div>
-                    <span className="text-[11px] font-medium text-slate-400 pt-2.5 border-t border-slate-100 block">
+                    <span className="text-xs font-medium text-slate-400 pt-2.5 border-t border-slate-100 block">
                       {item.sourceCourse}
                     </span>
                   </div>
@@ -1193,10 +1193,10 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               08 — Admission
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               지원 안내
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
               전공·자격만으로 판단하지 않습니다. 과정 이해도, 학습의지, 장기훈련 참여 가능성,
               취업목표를 단계별로 확인합니다.
             </p>
@@ -1204,7 +1204,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
           {/* 지원 대상 */}
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-6 shadow-xs">
-            <h3 className="text-base font-extrabold text-slate-900 mb-4">지원 대상</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">지원 대상</h3>
             <ul className="space-y-2 mb-5">
               {ADMISSION_TARGETS.map((target) => (
                 <li key={target} className="flex items-start gap-2.5 text-sm text-slate-700">
@@ -1232,7 +1232,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
           {/* 선발 절차 */}
           <div className="mb-6">
-            <h3 className="text-base font-extrabold text-slate-900 mb-4">선발 절차</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">선발 절차</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {ADMISSION_SELECTION_STEPS.map((step) => (
                 <div
@@ -1251,14 +1251,14 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
           {/* 선발 평가 (100점) */}
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-6 shadow-xs">
-            <h3 className="text-base font-extrabold text-slate-900 mb-4">선발 평가 (100점)</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">선발 평가 (100점)</h3>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
               {ADMISSION_EVALUATION.map((item) => (
                 <div
                   key={item.label}
                   className="bg-slate-50 border border-slate-200/80 rounded-xl p-4"
                 >
-                  <div className="text-2xl font-black text-blue-600 tabular-nums mb-1">
+                  <div className="text-2xl font-extrabold text-blue-600 tabular-nums mb-1">
                     {item.score}
                   </div>
                   <p className="text-xs font-bold text-slate-800 leading-snug">{item.label}</p>
@@ -1274,7 +1274,7 @@ export const CloudLandingSections: React.FC<CloudLandingSectionsProps> = ({
 
           {/* 취업지원 흐름 */}
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
-            <h3 className="text-base font-extrabold text-slate-900 mb-4">취업지원 흐름</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">취업지원 흐름</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAREER_FLOW_STEPS.map((item) => (
                 <div
@@ -1343,8 +1343,8 @@ const OutcomeComparisonCard: React.FC<OutcomeComparisonCardProps> = ({
       <div>
         <span className="block text-xs font-bold text-slate-500 mb-2">{kicker}</span>
         <div className="flex flex-wrap items-baseline gap-2 mb-6">
-          <span className="text-xl sm:text-2xl font-black text-slate-900">{headlinePrefix}</span>
-          <span className="text-xl sm:text-2xl font-black text-[#eb2a78] tabular-nums">
+          <span className="text-xl sm:text-2xl font-extrabold text-slate-900">{headlinePrefix}</span>
+          <span className="text-xl sm:text-2xl font-extrabold text-[#eb2a78] tabular-nums">
             {headlineStat}
           </span>
           <span className="text-xs text-slate-400 font-medium">{yearNote}</span>
@@ -1358,7 +1358,7 @@ const OutcomeComparisonCard: React.FC<OutcomeComparisonCardProps> = ({
                 <div className="flex items-end justify-center gap-2 sm:gap-3 w-full h-36">
                   {/* Baseline Bar */}
                   <div className="flex flex-col items-center w-8 sm:w-10 h-full justify-end">
-                    <span className="text-[11px] font-semibold text-slate-500 tabular-nums mb-1">
+                    <span className="text-xs font-semibold text-slate-500 tabular-nums mb-1">
                       {row.baseline}
                     </span>
                     <div
@@ -1368,7 +1368,7 @@ const OutcomeComparisonCard: React.FC<OutcomeComparisonCardProps> = ({
                   </div>
                   {/* KIEI Bar */}
                   <div className="flex flex-col items-center w-8 sm:w-10 h-full justify-end">
-                    <span className="text-[11px] font-bold text-[#eb2a78] tabular-nums mb-1">
+                    <span className="text-xs font-bold text-[#eb2a78] tabular-nums mb-1">
                       {row.kiei}
                     </span>
                     <div

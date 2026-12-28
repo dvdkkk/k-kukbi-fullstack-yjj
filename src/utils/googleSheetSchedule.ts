@@ -9,7 +9,7 @@ export const GOOGLE_SHEET_CONFIG = {
   sheetUrl:
     (import.meta.env.VITE_GOOGLE_SHEET_URL as string | undefined) || DEFAULT_GOOGLE_SHEET_URL,
   sheetName: '시트1',
-  localCsvPath: '/assets/aistudio/___________-___________9d3986f2',
+  localCsvPath: '/assets/aistudio/___________-___________5fefe8b4',
 };
 
 /**
@@ -140,8 +140,25 @@ function buildGoogleSheetEndpoints(
   };
 }
 
+function isCsvResponse(res: Response, bodyText: string): boolean {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (contentType.includes('text/html') || contentType.includes('application/json')) {
+    return false;
+  }
+  const trimmed = bodyText.trimStart().toLowerCase();
+  if (
+    trimmed.startsWith('<!doctype') ||
+    trimmed.startsWith('<html') ||
+    trimmed.startsWith('<script') ||
+    trimmed.startsWith('<style')
+  ) {
+    return false;
+  }
+  return true;
+}
+
 /**
- * Fetches a specific cell (e.g. 'D8', 'D9') of '시트1' on every page load / refresh (cache bypassed).
+ * Fetches a specific cell (e.g. 'D8', 'D9', 'D10', 'D11') of '시트1' on every page load / refresh (cache bypassed).
  * Extracts only the current cell value and preserves internal line breaks.
  */
 export async function fetchScheduleCell(cellRef: string, fallbackValue: string): Promise<string> {
@@ -151,28 +168,42 @@ export async function fetchScheduleCell(cellRef: string, fallbackValue: string):
   if (sheetUrl) {
     const { fullSheetUrl, singleCellUrl } = buildGoogleSheetEndpoints(sheetUrl, sheetName, cellRef);
 
-    if (fullSheetUrl) {
-      try {
-        const res = await fetch(fullSheetUrl, { cache: 'no-store' });
-        if (res.ok) {
-          const csvText = await res.text();
-          const rows = parseCsv(csvText);
-          const cellVal = rows[rowIndex]?.[colIndex]?.trim();
-          if (cellVal) return cellVal;
-        }
-      } catch {
-        // Fall through to single-cell endpoint
-      }
-    }
-
+    // 1. Prefer gviz single-cell query explicitly targeting '시트1' by sheet name
     if (singleCellUrl) {
       try {
         const res = await fetch(singleCellUrl, { cache: 'no-store' });
-        if (res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          console.warn(
+            `[GoogleSheet] ${cellRef} 접근 거부(HTTP ${res.status}): 시트 공유 설정을 "링크가 있는 모든 사용자(뷰어)"로 변경하거나 웹에 게시(CSV)해 주세요.`
+          );
+        } else if (res.ok) {
           const csvText = await res.text();
-          const rows = parseCsv(csvText);
-          const cellVal = rows[0]?.[0]?.trim();
-          if (cellVal) return cellVal;
+          if (isCsvResponse(res, csvText)) {
+            const rows = parseCsv(csvText);
+            const cellVal = rows[0]?.[0]?.trim();
+            if (cellVal) return cellVal;
+          }
+        }
+      } catch {
+        // Fall through to full-sheet export endpoint
+      }
+    }
+
+    // 2. Try full-sheet CSV export endpoint
+    if (fullSheetUrl) {
+      try {
+        const res = await fetch(fullSheetUrl, { cache: 'no-store' });
+        if (res.status === 401 || res.status === 403) {
+          console.warn(
+            `[GoogleSheet] 전체 시트 접근 거부(HTTP ${res.status}): 시트 공유 설정을 "링크가 있는 모든 사용자(뷰어)"로 변경하거나 웹에 게시(CSV)해 주세요.`
+          );
+        } else if (res.ok) {
+          const csvText = await res.text();
+          if (isCsvResponse(res, csvText)) {
+            const rows = parseCsv(csvText);
+            const cellVal = rows[rowIndex]?.[colIndex]?.trim();
+            if (cellVal) return cellVal;
+          }
         }
       } catch {
         // Fall through to local CSV fallback
@@ -184,9 +215,11 @@ export async function fetchScheduleCell(cellRef: string, fallbackValue: string):
     const res = await fetch(`${localCsvPath}?_t=${Date.now()}`, { cache: 'no-store' });
     if (res.ok) {
       const csvText = await res.text();
-      const rows = parseCsv(csvText);
-      const cellVal = rows[rowIndex]?.[colIndex]?.trim();
-      if (cellVal) return cellVal;
+      if (isCsvResponse(res, csvText)) {
+        const rows = parseCsv(csvText);
+        const cellVal = rows[rowIndex]?.[colIndex]?.trim();
+        if (cellVal) return cellVal;
+      }
     }
   } catch {
     // Ignore and return fallback
@@ -205,5 +238,9 @@ export async function fetchScheduleD9(fallbackValue: string): Promise<string> {
 
 export async function fetchScheduleD10(fallbackValue: string): Promise<string> {
   return fetchScheduleCell('D10', fallbackValue);
+}
+
+export async function fetchScheduleD11(fallbackValue: string): Promise<string> {
+  return fetchScheduleCell('D11', fallbackValue);
 }
 

@@ -7,7 +7,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from './ScrollReveal';
 interface FaqSectionProps {
   onOpenApplication: () => void;
   items?: FaqItem[];
-  variant?: 'default' | 'cloud' | 'goodmit';
+  variant?: 'default' | 'cloud' | 'goodmit' | 't3q';
 }
 
 export const FaqSection: React.FC<FaqSectionProps> = ({
@@ -29,21 +29,21 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             {variant === 'goodmit' ? (
-              <span className="block text-xs font-bold text-[#2563eb] tracking-wider mb-3">
+              <span className="block text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">
                 09 · FAQ
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-widest mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
                 09 — FAQ
               </span>
             )}
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               자주 묻는 질문
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {items.map((item) => {
               const isOpen = openFaq === item.id;
               return (
@@ -56,29 +56,97 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => toggleFaq(item.id)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-black text-xs flex items-center justify-center shrink-0">
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 font-black text-sm flex items-center justify-center shrink-0">
                         Q
                       </span>
-                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
                         {item.question}
                       </h3>
                     </div>
 
-                    <div className="p-1.5 rounded-lg bg-slate-100 text-slate-500 shrink-0">
+                    <div className="p-2 rounded-lg bg-slate-100 text-slate-500 shrink-0">
                       {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-blue-600" />
+                        <ChevronUp className="w-5 h-5 text-blue-600" />
                       ) : (
-                        <ChevronDown className="w-4 h-4" />
+                        <ChevronDown className="w-5 h-5" />
                       )}
                     </div>
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 pl-10">
+                    <div className="px-6 pb-6 pt-2 border-t border-slate-100">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 pl-11">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (variant === 't3q') {
+    return (
+      <section
+        id="faq"
+        className="bg-[#0e0f14] text-gray-100 py-16 md:py-24 border-t border-white/10 w-full max-w-full"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a78bfa] px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/25 mb-3">
+              FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              자주 묻는 질문
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {items.map((item) => {
+              const isOpen = openFaq === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl border transition-all ${
+                    isOpen
+                      ? 'bg-[#171923] border-[#8b5cf6]/60 shadow-xl shadow-[#8b5cf6]/10'
+                      : 'bg-[#14161f] border-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(item.id)}
+                    aria-expanded={isOpen}
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-[#8b5cf6]/15 border border-[#8b5cf6]/30 text-[#c4b5fd] font-black text-sm flex items-center justify-center shrink-0">
+                        Q
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                        {item.question}
+                      </h3>
+                    </div>
+
+                    <div className="p-2 rounded-lg bg-white/5 text-gray-400 shrink-0">
+                      {isOpen ? (
+                        <ChevronUp className="w-5 h-5 text-[#a78bfa]" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5" />
+                      )}
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-6 pb-6 pt-2 border-t border-white/5">
+                      <p className="text-xs sm:text-sm text-gray-200 leading-relaxed pt-3 pl-11">
                         {item.answer}
                       </p>
                     </div>

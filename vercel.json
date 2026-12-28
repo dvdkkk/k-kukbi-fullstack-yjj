@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/renew_course_unemp/ingcourse.php",
+      "destination": "/courses.html"
+    }
+  ]
+}

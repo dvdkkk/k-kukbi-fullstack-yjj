@@ -2,12 +2,31 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0;url=/fullstack.html" />
-    <title>한국정보교육원</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <title>한국정보교육원 - 국비지원 IT 부트캠프</title>
+    <meta
+      name="description"
+      content="한국정보교육원 국비지원 실업자 교육과정 안내. AI풀스택개발, AI클라우드, AI솔루션엔지니어(선도), 모빌리티AI 부트캠프."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="한국정보교육원" />
+    <meta property="og:title" content="한국정보교육원 - 국비지원 IT 부트캠프" />
+    <meta
+      property="og:description"
+      content="한국정보교육원 국비지원 실업자 교육과정 안내. AI풀스택개발, AI클라우드, AI솔루션엔지니어(선도), 모빌리티AI 부트캠프."
+    />
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html' || path === '') {
+          window.location.replace('/fullstack.html');
+        }
+      })();
+    </script>
   </head>
   <body>
-    <script>
-      window.location.href = '/fullstack.html';
-    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -21,16 +21,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
   }, []);
 
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+  const isT3qMobility = currentPath.includes('t3q-mobility.html');
+  const isCourseHubPage =
+    currentPath.includes('courses.html') ||
+    currentPath.includes('renew_course_unemp/ingcourse.php') ||
+    currentPath.includes('ingcourse.html');
 
   const navLinks = [
     {
       name: 'AI풀스택개발',
       href: '/fullstack.html',
       active:
-        currentPath.includes('fullstack.html') ||
-        currentPath.includes('index.html') ||
-        currentPath === '/' ||
-        currentPath === '',
+        !isCourseHubPage &&
+        (currentPath.includes('fullstack.html') ||
+          currentPath.includes('index.html') ||
+          currentPath === '/' ||
+          currentPath === ''),
     },
     {
       name: 'AI클라우드',
@@ -43,6 +49,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
       href: '/goodmit-cloud.html',
       active: currentPath.includes('goodmit-cloud.html'),
     },
+    {
+      name: '모빌리티AI',
+      href: '/t3q-mobility.html',
+      active: isT3qMobility,
+    },
   ];
 
   return (
@@ -50,12 +61,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApplication, onOpenCalcula
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
           ? 'bg-[#0a0b0d]/90 backdrop-blur-md border-b border-[#c5a47e]/20 py-3 shadow-2xl'
-          : 'bg-transparent py-5'
+          : isT3qMobility
+            ? 'bg-[#0a0b0d]/95 backdrop-blur-md border-b border-[#c5a47e]/20 py-3 shadow-lg'
+            : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo & Brand Identity */}
-        <a href="/index.html" className="flex items-center gap-2.5 sm:gap-3 group py-1 transition-all">
+        <a
+          href="/courses.html"
+          className="flex items-center gap-2.5 sm:gap-3 group py-1 transition-all"
+        >
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#161822] border border-[#c5a47e]/35 p-1 flex items-center justify-center shadow-md group-hover:border-[#c5a47e] group-hover:scale-105 transition-all shrink-0">
             <KLogoIcon className="w-full h-full rounded-lg" />
           </div>

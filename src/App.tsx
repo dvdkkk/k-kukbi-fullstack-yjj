@@ -21,6 +21,9 @@ import { CloudLandingSections } from './components/cloud/CloudLandingSections';
 import { CLOUD_FAQ_ITEMS } from './data/cloudCourseData';
 import { GoodmitLandingSections } from './components/goodmit/GoodmitLandingSections';
 import { GOODMIT_FAQ_ITEMS } from './data/goodmitCourseData';
+import { T3qMobilityLandingSections } from './components/t3q/T3qMobilityLandingSections';
+import { T3Q_FAQ_ITEMS } from './data/t3qMobilityData';
+import { CoursesHubPage } from './components/hub/CoursesHubPage';
 import { openConsultationPage } from './utils/navigation';
 
 export default function App() {
@@ -35,6 +38,16 @@ export default function App() {
     typeof window !== 'undefined' &&
     window.location.pathname.includes('cloud.html') &&
     !isGoodmitPage;
+
+  const isT3qMobilityPage =
+    typeof window !== 'undefined' &&
+    window.location.pathname.includes('t3q-mobility.html');
+
+  const isCourseHubPage =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.includes('courses.html') ||
+      window.location.pathname.includes('renew_course_unemp/ingcourse.php') ||
+      window.location.pathname.includes('ingcourse.html'));
 
   const handleOpenApplication = () => {
     setIsApplicationOpen(false);
@@ -72,6 +85,18 @@ export default function App() {
             />
             <StudentInterviewsSection />
           </>
+        ) : isT3qMobilityPage ? (
+          <>
+            <T3qMobilityLandingSections onOpenApplication={handleOpenApplication} />
+            <FaqSection
+              onOpenApplication={handleOpenApplication}
+              items={T3Q_FAQ_ITEMS}
+              variant="t3q"
+            />
+            <StudentInterviewsSection />
+          </>
+        ) : isCourseHubPage ? (
+          <CoursesHubPage onOpenApplication={handleOpenApplication} />
         ) : (
           <>
             {/* SECTION 1: Hero Header & Main Info Card */}
