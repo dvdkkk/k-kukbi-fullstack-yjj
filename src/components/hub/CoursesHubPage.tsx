@@ -48,10 +48,10 @@ const HUB_COURSES: HubCourseItem[] = [
     index: '01',
     navLabel: 'AI풀스택개발',
     filterKey: 'dev',
-    trackMeta: 'K-Digital Training · 웹·생성형AI',
-    title: '현업에서 바로 통하는 자바 풀스택 & 생성형AI 서비스개발 실무 프로젝트 완성',
+    trackMeta: 'K-Digital Training · Java·LLM·RAG',
+    title: '엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG)',
     summary:
-      'Java·Spring·React 핵심 개발 역량에 생성형 AI 서비스 연동과 기업 실무 프로젝트를 더해 바로 투입 가능한 풀스택 개발자로 성장합니다.',
+      'Java·Spring·React 핵심 개발 역량에 LLM·RAG 기반 AI 서비스 개발과 엔터프라이즈 실무 프로젝트를 더해 바로 투입 가능한 풀스택 개발자로 성장합니다.',
     href: '/fullstack.html',
     image: fullstackThumb,
     imageAlt: 'AI 칩과 소프트웨어 개발 인프라 이미지',

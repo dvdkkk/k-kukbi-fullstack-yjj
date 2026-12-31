@@ -105,7 +105,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   무료 교육 상담 신청
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed mb-6">
-                  자바 풀스택 & 생성형 AI 서비스 개발 부트캠프 국비지원 혜택부터 훈련장려금 수령 자격까지 전문가가 1:1로 빠르게 안내해 드립니다.
+                  엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG) 과정 국비지원 혜택부터 훈련장려금 수령 자격까지 전문가가 1:1로 빠르게 안내해 드립니다.
                 </p>
 
                 {/* Benefits Checklist */}
